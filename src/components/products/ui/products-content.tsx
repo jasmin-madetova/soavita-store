@@ -49,6 +49,7 @@ export const ProductsContent = () => {
           className="catalog-search"
           size="md"
           leftSection={<SearchNormal1 size={18} />}
+          rightSectionPointerEvents="all"
           rightSection={watchedSearch ? <CloseCircle size={18} className="clear-search" onClick={() => setValue("search", "")} /> : null}
           placeholder="Поиск товаров"
           aria-label="Поиск товаров"

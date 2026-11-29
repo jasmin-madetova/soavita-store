@@ -14,6 +14,7 @@ import { notifications } from "@mantine/notifications";
 import { selectCartTotal, useShopStore } from "../../../store/useShopStore";
 import { ROUTES } from "../../../routes/routes";
 
+
 const money = (value: number) =>
   `${value.toLocaleString("ru-RU", { maximumFractionDigits: 2 })} ₽`;
 
@@ -23,8 +24,8 @@ export const CartContent = () => {
   const remove = useShopStore((state) => state.removeFromCart);
   const clearCart = useShopStore((state) => state.clearCart);
   const total = useShopStore(selectCartTotal);
+  const itemCount = cart.length;
 
-  const itemCount = cart.reduce((sum, item) => sum + item.quantity, 0);
 
   const confirmRemove = (id: number, title: string) =>
     modals.openConfirmModal({
@@ -34,14 +35,18 @@ export const CartContent = () => {
       confirmProps: { color: "red" },
       onConfirm: () => {
         remove(id);
-        notifications.show({ title: "Товар удалён", message: title });
+        notifications.show({
+          id: `remove-product-${id}`,
+          title: "Товар удалён",
+          message: title,
+        });
       },
     });
 
   const confirmClear = () =>
     modals.openConfirmModal({
       title: "Очистить корзину",
-      children: <Text size="sm">Все товары будут удалены из корзины/</Text>,
+      children: <Text size="sm">Все товары будут удалены из корзины!</Text>,
       labels: { confirm: "Очистить", cancel: "Отмена" },
       confirmProps: { color: "red" },
       onConfirm: () => {
@@ -84,7 +89,7 @@ export const CartContent = () => {
             Добавьте товары из каталога, и они будут здесь
           </Text>
           <Button component={Link} to={ROUTES.PRODUCTS} radius="md" mt="lg">
-            Перейти к товарам 
+            Перейти к товарам
           </Button>
         </div>
       ) : (

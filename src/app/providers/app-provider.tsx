@@ -24,7 +24,7 @@ const theme = createTheme({
 export const AppProviders = ({ children }: PropsWithChildren) => (
   <QueryClientProvider client={queryClient}>
     <MantineProvider theme={theme} defaultColorScheme="light">
-      <Notifications position="top-right" />
+      <Notifications position="top-right" autoClose={1500}/>
       <ModalsProvider labels={{ confirm: "Подтвердить", cancel: "Отмена" }}>
         {children}
       </ModalsProvider>

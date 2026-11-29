@@ -93,8 +93,8 @@ export const useShopStore = create<ShopState>()(
   ),
 );
 
-export const selectCartCount = (state: ShopState) =>
-  state.cart.reduce((sum, item) => sum + item.quantity, 0);
+export const selectCartCount = (state: ShopState) => state.cart.length
+  // state.cart.reduce((sum, item) => sum + item.quantity, 0);
 
 export const selectCartTotal = (state: ShopState) =>
   state.cart.reduce(

@@ -4,7 +4,7 @@ import { ProductCard } from "./product-card";
 
 export const ProductGrid = ({ products }: { products: Product[] }) => {
   if (!products.length) {
-    return <div className="empty-state"><div className="empty-orb">⌕</div><h3>Ничего не найдено</h3><Text c="dimmed">опробуйте ещё раз.</Text></div>;
+    return <div className="empty-state"><div className="empty-orb">⌕</div><h3>Ничего не найдено</h3><Text c="dimmed">Попробуйте ещё раз.</Text></div>;
   }
 
   return (

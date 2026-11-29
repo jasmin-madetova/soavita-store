@@ -298,7 +298,7 @@ input {
 }
 
 .favorite-button.is-favorite {
-  color: #173b70 !important;
+  color: rgb(134, 20, 20) !important;
 }
 
 .product-card-body {
@@ -446,12 +446,12 @@ input {
 }
 
 .cart-product-image {
-  width: 90px;
-  height: 100px;
+  width: 80px;
+  height: 80px;
   padding: 6px;
   background: #ffffff;
   border: 1px solid #edf0f5;
-  object-fit: contain;
+  object-fit: cover;
 }
 
 .cart-product-title {
@@ -630,10 +630,6 @@ input {
     gap: 10px;
   }
 
-  .product-image-wrap {
-    height: 210px;
-  }
-
   .product-card-body {
     padding: 11px;
   }
@@ -653,13 +649,13 @@ input {
   }
 
   .cart-item {
-    grid-template-columns: 70px minmax(0, 1fr);
+    grid-template-columns: 70px minmax(0, 2fr);
     gap: 10px;
   }
 
   .cart-product-image {
     width: 70px;
-    height: 85px;
+    height: 75px;
   }
 
   .cart-item-total {
